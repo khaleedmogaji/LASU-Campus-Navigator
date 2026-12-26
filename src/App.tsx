@@ -1,5 +1,17 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import MapPage from './components/MapPage';
+import AdminLoginPage from './components/admin/AdminLoginPage';
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminDashboard from './components/admin/AdminDashboard';
+import AdminDashboardBuildings from './components/admin/AdminDashboardBuildings';
+import AddNewBuilding from './components/admin/AddNewBuilding';
+import EditBuilding from './components/admin/EditBuilding';
+import AdminDashboardAnalytics from './components/admin/AdminDashboardAnalytics';
+import AdminDashboardSettings from './components/admin/AdminDashboardSettings';
+import Overview from './components/admin/Overview';
+import NotFound from './components/NotFound';
 import { SafetyInfoModal } from './components/SafetyInfoModal';
 import { WelcomeBackModal } from './components/WelcomeBackModal';
 import { db, collection, onSnapshot, query } from './firebase';
@@ -47,7 +59,7 @@ export default function App() {
     <ErrorBoundary>
       <Routes>
         <Route path="/" element={<WelcomeScreen />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={<AdminLoginPage />} />
         <Route path="/map" element={<MapPage />} />
 
         <Route

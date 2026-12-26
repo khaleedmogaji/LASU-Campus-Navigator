@@ -55,8 +55,7 @@ export const SiteFooter: React.FC = () => {
             Navigation Service
           </p>
           <p className="text-[10px] text-muted-foreground font-medium">
-            React 19 · TypeScript · Tailwind CSS · Framer Motion · Firebase ·
-            Leaflet
+            Developed by Khaleed Mogaji · +2349167850300
           </p>
         </div>
       </div>
