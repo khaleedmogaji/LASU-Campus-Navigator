@@ -145,8 +145,8 @@ export function CampusAssistant({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             className={cn(
-              "fixed bottom-24 right-4 z-[3000] w-[calc(100%-2rem)] max-w-sm lg:bottom-28 lg:right-10 lg:w-96",
-              "bg-white shadow-2xl ring-1 ring-black/5 rounded-3xl h-[480px] flex flex-col overflow-hidden",
+              "fixed top-4 bottom-4 right-4 z-[3000] w-[calc(100%-2rem)] max-w-sm lg:top-20 lg:bottom-28 lg:right-10 lg:w-96",
+              "bg-white shadow-2xl ring-1 ring-black/5 rounded-3xl flex flex-col overflow-hidden",
             )}
           >
             {/* Header */}
