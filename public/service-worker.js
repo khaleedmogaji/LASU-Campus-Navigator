@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lasu-map-cache-v10';
+const CACHE_NAME = 'lasu-map-cache-v11';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -30,11 +30,7 @@ self.addEventListener('activate', (event) => {
 });
 
 function normalizeUrl(requestUrl) {
-  const url = new URL(requestUrl);
-  if (url.hostname.includes('basemaps.cartocdn.com')) {
-    url.hostname = 'a.basemaps.cartocdn.com';
-  }
-  return url.toString();
+  return new URL(requestUrl).toString();
 }
 
 self.addEventListener('fetch', (event) => {
@@ -50,8 +46,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache map tiles (Google and CartoDB)
-  if (url.hostname.includes('cartocdn.com') || url.hostname.includes('google.com')) {
+  // Cache OpenStreetMap tiles for offline use.
+  if (url.hostname === 'tile.openstreetmap.org') {
     const normalizedUrl = normalizeUrl(event.request.url);
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
@@ -136,7 +132,7 @@ async function precacheTiles(client, bounds, zooms) {
     for (let x = xMin; x <= xMax; x++) {
       for (let y = yMin; y <= yMax; y++) {
         urls.push({
-          url: `https://a.basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`,
+          url: `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
           isTile: true
         });
       }

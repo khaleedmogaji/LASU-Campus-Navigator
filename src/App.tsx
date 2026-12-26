@@ -1,18 +1,46 @@
-import { Routes, Route } from "react-router-dom";
-import { ErrorBoundary } from "./components/ErrorBoundary";
-import MapPage from "./components/MapPage";
-import { WelcomeScreen } from "./components/WelcomeScreen";
-import NotFound from "./components/NotFound";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { SafetyInfoModal } from './components/SafetyInfoModal';
+import { WelcomeBackModal } from './components/WelcomeBackModal';
+import { db, collection, onSnapshot, query } from './firebase';
+import { POI } from './types';
+import { cn } from './lib/utils';
+import type { MapStyle } from './components/Map';
+import { NavigationProvider } from './context/NavigationContext';
 
-import ProtectedRoute from "./components/ProtectedRoute";
-import LoginPage from "./components/admin/AdminLoginPage";
-import Overview from "./components/admin/Overview";
-import AdminDashboard from "./components/admin/AdminDashboard";
-import AdminDashboardAnalytics from "./components/admin/AdminDashboardAnalytics";
-import AdminDashboardBuildings from "./components/admin/AdminDashboardBuildings";
-import AdminDashboardSettings from "./components/admin/AdminDashboardSettings";
-import AddNewBuilding from "./components/admin/AddNewBuilding";
-import EditBuilding from "./components/admin/EditBuilding";
+// Icons
+import { Layers, Navigation } from 'lucide-react';
+import { getDistance } from './lib/pathNetwork';
+
+// Custom Hooks
+import { useSearch } from './hooks/useSearch';
+import { useLocation } from './hooks/useLocation';
+import { useRouting } from './hooks/useRouting';
+import { useVoiceNavigation } from './hooks/useVoiceNavigation';
+
+// Modular UI Components
+import { Header } from './components/Header';
+import { Sidebar } from './components/Sidebar';
+import { StatusBadge } from './components/StatusBadge';
+import { NavigationCard } from './components/NavigationCard';
+import { RouteDirectionsDrawer } from './components/RouteDirectionsDrawer';
+import { RoutePlannerPanel } from './components/RoutePlannerPanel';
+import { MobileBottomSheet, SheetSnap } from './components/MobileBottomSheet';
+import { HomePanelContent } from './components/HomePanelContent';
+
+// Lazy loaded heavy components
+const CampusMap = React.lazy(() => import('./components/Map').then(m => ({ default: m.CampusMap })));
+const CampusAssistant = React.lazy(() => import('./components/CampusAssistant').then(m => ({ default: m.CampusAssistant })));
+const WelcomeScreen = React.lazy(() => import('./components/WelcomeScreen').then(m => ({ default: m.WelcomeScreen })));
+
+import { motion, AnimatePresence } from 'motion/react';
+import { INITIAL_POIS } from './data/initialPois';
+import { overridePoiData } from './utils/poi';
+
+const LAYER_PREVIEWS = [
+  { id: 'voyager' as MapStyle, label: 'CARTO Voyager', desc: 'OpenStreetMap (CARTO Voyager)', bg: 'from-sky-400 via-sky-300 to-emerald-200' },
+  { id: 'osm' as MapStyle, label: 'OSM', desc: 'Pedestrian pathways', bg: 'from-sky-200 to-zinc-200' }
+] as const;
 
 export default function App() {
   return (
