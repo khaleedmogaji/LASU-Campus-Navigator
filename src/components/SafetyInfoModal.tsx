@@ -7,7 +7,6 @@ import {
   MapPin,
   Sparkles,
   Search,
-  Layers as LayersIcon,
   Navigation,
   BookOpen,
   GraduationCap,
@@ -78,12 +77,6 @@ export const SafetyInfoModal: React.FC<SafetyInfoModalProps> = ({
                 What you can do
               </h3>
               <ul className="space-y-2.5 text-sm">
-                <li className="flex items-start gap-2.5">
-                  <LayersIcon className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                  <span>
-                    Switch between CARTO Voyager and OpenStreetMap views
-                  </span>
-                </li>
                 <li className="flex items-start gap-2.5">
                   <Search className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                   <span>

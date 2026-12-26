@@ -20,8 +20,6 @@ export interface NavigationContextType {
   setRoutingTo: (poi: POI | null) => void;
   routingFrom: POI | null;
   setRoutingFrom: (poi: POI | null) => void;
-  mapStyle: 'voyager' | 'osm' | 'dark';
-  setMapStyle: (style: 'voyager' | 'osm' | 'dark') => void;
   focusedCoordinate: [number, number] | null;
   setFocusedCoordinate: (coord: [number, number] | null) => void;
   routeInfo: any;

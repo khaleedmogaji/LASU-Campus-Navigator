@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lasu-map-cache-v11';
+const CACHE_NAME = 'lasu-map-cache-v12';
 const urlsToCache = [
   '/',
   '/index.html',

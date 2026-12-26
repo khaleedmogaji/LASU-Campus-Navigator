@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { SafetyInfoModal } from "./SafetyInfoModal";
 import { cn } from "../lib/utils";
-import type { MapStyle } from "./Map";
 import { NavigationProvider } from "../context/NavigationContext";
 import { useAppStore } from "@/store/useAppStore";
 import type { POI } from "../types";
 
 // Icons
-import { Layers, Navigation } from "lucide-react";
+import { Navigation } from "lucide-react";
 import { getDistance } from "../lib/pathNetwork";
 
 // Custom Hooks
@@ -44,21 +43,6 @@ const CampusAssistant = React.lazy(() =>
 
 import { motion, AnimatePresence } from "motion/react";
 
-const LAYER_PREVIEWS = [
-  {
-    id: "voyager" as MapStyle,
-    label: "CARTO Voyager",
-    desc: "OpenStreetMap (CARTO Voyager)",
-    bg: "from-sky-400 via-sky-300 to-emerald-200",
-  },
-  {
-    id: "osm" as MapStyle,
-    label: "OSM",
-    desc: "Pedestrian pathways",
-    bg: "from-sky-200 to-zinc-200",
-  },
-] as const;
-
 export default function MapPage() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [session, setSession] = useState<{
@@ -66,7 +50,6 @@ export default function MapPage() {
     lastScreen: string;
     lastDestination: string;
   } | null>(null);
-  const [showLayerPanel, setShowLayerPanel] = useState(false);
   const pois = useAppStore((s) => s.pois);
   const setPois = useAppStore((s) => s.setPois);
 
@@ -93,7 +76,6 @@ export default function MapPage() {
   const [followMe, setFollowMe] = useState(false);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
   const [isLoading, setIsLoading] = useState(true);
-  const [mapStyle, setMapStyle] = useState<MapStyle>("voyager");
   const [routeInfo, setRouteInfo] = useState<{
     distance: number;
     duration: number;
@@ -336,8 +318,6 @@ export default function MapPage() {
     setIsLocating: location.setIsLocating,
     userHeading,
     setUserHeading,
-    mapStyle,
-    setMapStyle,
     focusedCoordinate,
     setFocusedCoordinate,
     routeInfo,
@@ -498,50 +478,6 @@ export default function MapPage() {
 
               {/* Glassmorphic Map Control HUD */}
               <div className="absolute top-6 right-6 z-[2000] flex gap-3.5 items-start select-none">
-                {/* Visual Layer Selector Drawer */}
-                <AnimatePresence>
-                  {showLayerPanel && (
-                    <motion.div
-                      initial={{ opacity: 0, x: 20, scale: 0.95 }}
-                      animate={{ opacity: 1, x: 0, scale: 1 }}
-                      exit={{ opacity: 0, x: 20, scale: 0.95 }}
-                      className="bg-white border border-zinc-200 shadow-2xl rounded-[28px] p-3 flex gap-3 items-center mr-1"
-                    >
-                      {LAYER_PREVIEWS.map((layer) => (
-                        <button
-                          key={layer.id}
-                          onClick={() => setMapStyle(layer.id)}
-                          className={cn(
-                            "w-20 h-20 rounded-2xl overflow-hidden relative border transition-all duration-300 flex flex-col justify-end p-2 cursor-pointer shadow-md text-left active:scale-95 group shrink-0",
-                            mapStyle === layer.id
-                              ? "border-lasu-primary ring-4 ring-lasu-primary/20 scale-102"
-                              : "border-white/40 hover:border-zinc-300/80 hover:scale-102",
-                          )}
-                        >
-                          <div
-                            className={cn(
-                              "absolute inset-0 bg-gradient-to-tr opacity-90 z-0",
-                              layer.bg,
-                            )}
-                          />
-                          {/* Grid representation */}
-                          <div className="absolute inset-0 z-0 opacity-10 flex flex-col justify-between p-1.5 pointer-events-none">
-                            <div className="h-px bg-white w-full" />
-                            <div className="h-px bg-white w-full transform rotate-12" />
-                            <div className="h-px bg-white w-full transform -rotate-12" />
-                          </div>
-                          <div className="relative z-10 text-[9px] font-black uppercase text-white drop-shadow-md leading-none">
-                            {layer.label}
-                          </div>
-                          <div className="relative z-10 text-[7px] text-white/90 drop-shadow-sm font-semibold truncate leading-none mt-1 max-w-full">
-                            {layer.desc}
-                          </div>
-                        </button>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
                 {/* Vertical Control Bar */}
                 <div className="bg-white border border-zinc-200 shadow-2xl rounded-[28px] p-2 flex flex-col gap-3 items-center">
                   {/* GPS Locate Button */}
@@ -665,23 +601,6 @@ export default function MapPage() {
                       )}
                     />
                   </button>
-
-                  {/* Layer Panel Switcher */}
-                  <button
-                    onClick={() => setShowLayerPanel(!showLayerPanel)}
-                    className={cn(
-                      "w-11 h-11 rounded-2xl flex flex-col items-center justify-center transition-all duration-300 active:scale-95 cursor-pointer shadow-sm border",
-                      showLayerPanel
-                        ? "bg-lasu-primary text-white border-lasu-primary shadow-lg shadow-lasu-primary/20 scale-102"
-                        : "bg-white  border-zinc-200  hover:bg-zinc-50  text-zinc-700  hover:text-lasu-primary ",
-                    )}
-                    title="Select map style layers"
-                  >
-                    <Layers className="w-4.5 h-4.5" />
-                    <span className="text-[7px] font-black uppercase mt-0.5 leading-none">
-                      {mapStyle}
-                    </span>
-                  </button>
                 </div>
               </div>
             </section>
@@ -748,7 +667,7 @@ export default function MapPage() {
                         <h3 className="font-extrabold text-sm text-zinc-900">
                           {routing.tourStep === 1 && "Search & Categories"}
                           {routing.tourStep === 2 && "Explore Landmarks"}
-                          {routing.tourStep === 3 && "Map Controls & Layers"}
+                          {routing.tourStep === 3 && "Map Controls"}
                           {routing.tourStep === 4 && "Routing & Simulation"}
                         </h3>
                       </div>
@@ -775,7 +694,7 @@ export default function MapPage() {
                       {routing.tourStep === 2 &&
                         "Tap any category-coded pin on the map to open its details panel. You will find photos, a directory of academic departments, and quick actions to get directions."}
                       {routing.tourStep === 3 &&
-                        "Use the controls on the right of the map: tap GPS to center and lock the camera on your position, or tap Layers to switch between the CARTO Voyager Map and OpenStreetMap pathways."}
+                        "Use the GPS control on the right of the map to center and lock the camera on your position."}
                       {routing.tourStep === 4 &&
                         "Tap 'Route To Here' on any landmark card to plan a path, and unmute the Speaker icon for spoken turn-by-turn voice directions!"}
                     </p>

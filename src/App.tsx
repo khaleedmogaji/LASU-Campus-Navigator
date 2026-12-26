@@ -17,7 +17,6 @@ import { WelcomeBackModal } from './components/WelcomeBackModal';
 import { db, collection, onSnapshot, query } from './firebase';
 import { POI } from './types';
 import { cn } from './lib/utils';
-import type { MapStyle } from './components/Map';
 import { NavigationProvider } from './context/NavigationContext';
 
 // Icons
@@ -48,11 +47,6 @@ const WelcomeScreen = React.lazy(() => import('./components/WelcomeScreen').then
 import { motion, AnimatePresence } from 'motion/react';
 import { INITIAL_POIS } from './data/initialPois';
 import { overridePoiData } from './utils/poi';
-
-const LAYER_PREVIEWS = [
-  { id: 'voyager' as MapStyle, label: 'CARTO Voyager', desc: 'OpenStreetMap (CARTO Voyager)', bg: 'from-sky-400 via-sky-300 to-emerald-200' },
-  { id: 'osm' as MapStyle, label: 'OSM', desc: 'Pedestrian pathways', bg: 'from-sky-200 to-zinc-200' }
-] as const;
 
 export default function App() {
   return (

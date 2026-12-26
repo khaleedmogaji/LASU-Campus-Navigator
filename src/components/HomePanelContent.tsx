@@ -24,14 +24,13 @@ export const HomePanelContent: React.FC<HomePanelContentProps> = ({ isMobile = f
         <div className="space-y-2.5">
           {[
             { num: '01', icon: 'Tag', title: 'Filter by Category', desc: 'Tap the category filter tags below the search bar to highlight specific building types on the map.' },
-            { num: '02', icon: 'Layers', title: 'Change Map Themes', desc: 'Switch between CARTO Voyager and OpenStreetMap views via the Layers button.' },
           ].map((tip) => (
             <div 
               key={tip.num} 
               className="group flex gap-3.5 bg-white border border-zinc-150 rounded-2xl p-3.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-default"
             >
               <div className="shrink-0 w-8.5 h-8.5 rounded-xl bg-orange-50 border border-orange-100/85 text-orange-600 flex items-center justify-center transition-colors group-hover:bg-orange-100/50">
-                {tip.title.includes('Filter') ? '🏷️' : '🥞'}
+                🏷️
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-1.5 mb-0.5">

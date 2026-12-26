@@ -34,8 +34,6 @@ const renderWithContext = (ui: React.ReactElement, contextOverride: Partial<Navi
     setRoutingTo: vi.fn(),
     routingFrom: null,
     setRoutingFrom: vi.fn(),
-    mapStyle: 'voyager',
-    setMapStyle: vi.fn(),
     focusedCoordinate: null,
     setFocusedCoordinate: vi.fn(),
     routeInfo: null,
