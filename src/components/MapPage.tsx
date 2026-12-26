@@ -25,7 +25,6 @@ import {
 // Modular UI Components
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
-import { NavigationCard } from "./NavigationCard";
 import { RouteDirectionsDrawer } from "./RouteDirectionsDrawer";
 import { RoutePlannerPanel } from "./RoutePlannerPanel";
 import { MobileBottomSheet, SheetSnap } from "./MobileBottomSheet";
@@ -280,22 +279,6 @@ export default function MapPage() {
         ).length
       : 0;
 
-  let currentInstructionStep: any = null;
-  let nextInstructionStep: any = null;
-  if (
-    routeInfo &&
-    routeInfo.instructions &&
-    routeInfo.instructions.length > 0
-  ) {
-    const activeIdx = Math.max(0, currentInstructionIndex - 1);
-    currentInstructionStep = routeInfo.instructions[activeIdx];
-    if (activeIdx + 1 < routeInfo.instructions.length) {
-      nextInstructionStep = routeInfo.instructions[activeIdx + 1];
-    }
-  }
-
-  const navCardTop = "top-4";
-
   const navigationContextValue = {
     pois,
     selectedPoi,
@@ -420,29 +403,6 @@ export default function MapPage() {
 
             {/* Map Area */}
             <section className="flex-1 relative">
-              {routingTo && routeInfo && (
-                <AnimatePresence>
-                  <NavigationCard
-                    currentInstructionStep={currentInstructionStep}
-                    nextInstructionStep={nextInstructionStep}
-                    routingToName={routingTo.name}
-                    isVoiceEnabled={voiceNav.isVoiceEnabled}
-                    handleToggleVoice={voiceNav.handleToggleVoice}
-                    isMuted={voiceNav.isMuted}
-                    setIsMuted={voiceNav.setIsMuted}
-                    replayCurrentInstruction={voiceNav.replayCurrentInstruction}
-                    isRouteDrawerExpanded={routing.isRouteDrawerExpanded}
-                    setIsRouteDrawerExpanded={routing.setIsRouteDrawerExpanded}
-                    onClose={() => {
-                      setRoutingTo(null);
-                      setRouteInfo(null);
-                      routing.setIsRouteDrawerExpanded(false);
-                    }}
-                    navCardTop={navCardTop}
-                  />
-                </AnimatePresence>
-              )}
-
               <React.Suspense
                 fallback={
                   <div className="flex-1 flex flex-col items-center justify-center bg-zinc-50 min-h-[400px]">
