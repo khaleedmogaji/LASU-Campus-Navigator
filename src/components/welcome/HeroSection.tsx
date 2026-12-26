@@ -279,7 +279,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         <button
           onClick={onAskAssistant}
-          className="py-4 px-6 bg-transparent text-accent hover:bg-accent/5 rounded-2xl font-bold active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2.5 text-xs tracking-wider uppercase"
+          className="py-4 px-6 bg-card border-2 border-secondary text-secondary hover:bg-secondary/5 rounded-2xl font-bold active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2.5 text-xs tracking-wider uppercase"
         >
           <MessageSquare className="w-4 h-4" />
           Ask Assistant
